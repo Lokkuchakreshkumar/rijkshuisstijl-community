@@ -8,6 +8,11 @@ const meta = {
   id: 'rhc-card',
   component: Card,
   argTypes: {
+    appearance: {
+      description: 'Card appearance',
+      control: { type: 'select' },
+      options: ['default'],
+      defaultValue: 'default',
       table: {
         category: 'Variant',
       },
@@ -23,6 +28,7 @@ const meta = {
     linkLabel: {
       description: 'Link label',
       control: { type: 'text' },
+      if: { arg: 'appearance', eq: 'default' },
       table: {
         category: 'Props',
       },
@@ -30,6 +36,7 @@ const meta = {
     description: {
       description: 'Card content',
       control: { type: 'text' },
+      if: { arg: 'appearance', neq: 'horizontal' },
       table: {
         category: 'Props',
       },
@@ -44,6 +51,7 @@ const meta = {
     metadata: {
       description: 'Metadata',
       control: { type: 'text' },
+      if: { arg: 'appearance', neq: 'horizontal' },
       table: {
         category: 'Props',
       },
